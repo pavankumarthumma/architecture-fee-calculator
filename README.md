@@ -18,13 +18,18 @@ into a clean, client-ready estimate.
 
 - Project and client details
 - Studio branding and proposal details (studio name, contact, scope/terms)
-- Consultancy fee calculation
-  - Rate per sq ft (₹)
-  - Adjustment
-  - GST (%) applied to the adjusted fee
-- Payment schedule split into milestones
+- Consultancy fee calculation with three fee bases:
+  - Rate per sq ft (₹), with multiple floors/areas
+  - Fixed fee (₹)
+  - Percentage of estimated construction cost
+- Discount (%) or negotiated fee adjustment
+- GST (%) applied to the adjusted fee
+- Payment schedule split into editable milestones that must total 100%
+- **Print proposal / Save PDF** — a clean, client-ready A4 proposal sheet
+  with studio branding, fee breakup, GST and payment schedule
 - Saved estimates in your browser, so you can reopen a previous estimate
   (saved locally in this browser only — clearing site data removes them)
+- Dark mode
 
 ## Example
 
@@ -59,9 +64,9 @@ Then visit http://localhost:8000
 
 ## Roadmap
 
-- [ ] Export / print proposal as PDF with studio branding
-- [ ] Fee as % of estimated project cost (in addition to rate per sq ft)
-- [ ] Stage-wise payment schedule templates
+- [x] Export / print proposal as PDF with studio branding
+- [x] Fee as % of estimated project cost (in addition to rate per sq ft)
+- [ ] Stage-wise payment schedule templates (presets)
 - [ ] Copy estimate summary for WhatsApp / email
 - [ ] Example estimates gallery (residential, commercial, interiors)
 - [ ] Mobile and accessibility improvements

@@ -1,60 +1,86 @@
 # Architecture Fee Calculator
 
-A free, open-source tool for architects and design studios to calculate consultancy fees, prepare estimates and generate fee proposals.
+A free, open-source tool for architects and design studios to calculate
+consultancy fees, GST and milestone-based payment schedules — and turn them
+into a clean, client-ready estimate.
 
-[Launch Calculator](https://pavankumarthumma.github.io/architecture-fee-calculator/)
+**Live demo:** https://pavankumarthumma.github.io/architecture-fee-calculator/
 
-## Features
+<!-- Add a screenshot here: ![Architecture Fee Calculator](docs/screenshot.png) -->
 
-- Multiple floor and area calculations
-- Fixed and percentage-based fees
-- Discounts and negotiated fees
-- Configurable GST
-- Custom payment milestones
-- Studio-branded PDF proposals via browser printing
-- Save and reopen estimates locally
-- Light and dark modes
-- No registration required
+## Who is this for?
+
+- Independent architects pricing a new project
+- Small design studios that currently do fee maths in spreadsheets or chat
+- Anyone who wants a transparent fee estimate with GST and payment stages
+
+## What it does
+
+- Project and client details
+- Studio branding and proposal details (studio name, contact, scope/terms)
+- Consultancy fee calculation
+  - Rate per sq ft (₹)
+  - Adjustment
+  - GST (%) applied to the adjusted fee
+- Payment schedule split into milestones
+- Saved estimates in your browser, so you can reopen a previous estimate
+  (saved locally in this browser only — clearing site data removes them)
 
 ## Example
 
-| Description | Amount |
-|---|---:|
-| Built-up area | 3,833 sq ft |
-| Rate per sq ft | ₹120 |
-| Calculated fee | ₹4,59,960 |
-| Negotiated fee | ₹3,00,000 |
-| GST (18%) | ₹54,000 |
-| Total | ₹3,54,000 |
+A 2,000 sq ft residential project at ₹150 per sq ft:
 
-## Getting Started
+| Item | Amount |
+| --- | ---: |
+| Consultancy fee (2,000 × ₹150) | ₹3,00,000 |
+| GST at 18% | ₹54,000 |
+| **Total** | **₹3,54,000** |
 
-Download the repository and open index.html in a modern browser. No installation or dependencies required.
+Then split the total into payment milestones, for example:
+booking/advance, concept design, design development, working drawings,
+and site-visit stages — in the proportions your studio uses.
 
-## Privacy
+> Example figures only. Set your own rate, adjustment and GST for each project.
+> This tool helps with arithmetic and presentation; it is not tax or legal advice.
 
-Saved estimates remain in your browser's local storage. Clearing browser data removes saved estimates.
+## Run it locally
 
-## Built With
+This is a static site. Clone the repo and open `index.html`, or serve the
+folder with any static server:
 
-HTML, CSS and Vanilla JavaScript.
+```bash
+git clone https://github.com/pavankumarthumma/architecture-fee-calculator.git
+cd architecture-fee-calculator
+# open index.html in your browser, or:
+python3 -m http.server 8000
+```
+
+Then visit http://localhost:8000
 
 ## Roadmap
 
-- Multi-currency support
-- Studio logo uploads
-- Excel export
-- Estimate comparison
-- International tax configurations
+- [ ] Export / print proposal as PDF with studio branding
+- [ ] Fee as % of estimated project cost (in addition to rate per sq ft)
+- [ ] Stage-wise payment schedule templates
+- [ ] Copy estimate summary for WhatsApp / email
+- [ ] Example estimates gallery (residential, commercial, interiors)
+- [ ] Mobile and accessibility improvements
+
+Have a suggestion? Please open an issue — real studio workflows are exactly
+what this project needs.
 
 ## Contributing
 
-Bug reports, feature requests and pull requests are welcome.
+Contributions are welcome, especially from architects and studios who use
+the tool. See [CONTRIBUTING.md](CONTRIBUTING.md). Please also read our
+[Code of Conduct](CODE_OF_CONDUCT.md).
 
-## Maintainer
+If you tried the calculator, feedback is a contribution too: what confused
+you, what was missing, and whether you would use it for a real client.
 
-Pavan Kumar Thumma
+## Licence
 
-## License
+MIT — see [LICENSE](LICENSE).
 
-MIT License
+Built by [Pavan Kumar Thumma](https://github.com/pavankumarthumma), who builds
+practical open-source tools for architects and design studios.

@@ -2,85 +2,229 @@
 <html lang="en-IN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Architecture fee calculator</title>
+<title>Architecture fee calculator · Studio Fees</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#183e37;font:16px/1.45 system-ui,sans-serif}main{max-width:970px;margin:auto;padding:5vw 5%}header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font: bold 12px monospace;letter-spacing:2px;border-bottom:1px solid;padding-bottom:16px}h1{font:normal clamp(35px,5vw,58px)/1.05 Georgia;letter-spacing:-.04em}form{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}section,aside{background:white;padding:clamp(18px,3vw,32px);border-radius:14px;min-width:0}aside{background:#163e36;color:white}h2{font-size:18px;margin:0 0 14px}input,select,button{display:block;width:100%;border:1px solid #c4cec7;padding:12px;border-radius:7px;background:white;color:inherit;font:16px system-ui;min-width:0;margin-top:5px}label{display:block;font-size:14px;margin-bottom:16px}button{cursor:pointer;font-weight:600;background:#dbf393;color:#163e36;border:0}header button{background:transparent;width:auto;margin:0;padding:6px}hr{border:none;border-top:1px solid #cad3cc;margin:23px 0}.line{margin:14px 0;font-size:14px;flex-wrap:wrap}b,output{font-variant-numeric:tabular-nums}output{display:block;font:normal clamp(26px,4vw,40px) Georgia;color:#dbf393;overflow-wrap:anywhere;margin:6px 0 25px}small{display:block;font-size:13px;opacity:.85}label.line input{width:83px;margin:0}#bar{height:9px;display:flex;overflow:hidden;border-radius:4px;margin:20px 0}i{background:#dbf393}i+i{background:#7cc6ad}i:last-child{background:#eaaa7c}#error{color:#9e351e}button:disabled{opacity:.55;cursor:default}[hidden]{display:none!important}
-@media(max-width:720px){form{grid-template-columns:1fr}}
-@media print{button,header button{display:none}body,section,aside,output{background:white;color:black}main{padding:0}form{grid-template-columns:1fr 1fr}input,select{padding:4px;border:none}#bar{display:none}}
+*{box-sizing:border-box}
+body{--paper:#f4f3ec;--ink:#163d35;--card:#fff;--line:#d6ded8;--soft:#526762;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;margin:0}
+body.dark{color-scheme:dark;--paper:#101d1a;--ink:#ebf7ea;--card:#1c302b;--line:#456059;--soft:#b1c8be}
+main{width:min(1120px,92%);margin:24px auto 60px}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:15px}
+strong,.tag{font:bold 12px monospace;letter-spacing:1.6px;text-transform:uppercase}
+strong:before{content:"";display:inline-block;width:26px;height:18px;background:repeating-linear-gradient(115deg,currentColor 0 2px,transparent 2px 5px);vertical-align:middle;margin-right:10px}
+h1,h2,p{margin:0}h1{font:normal clamp(34px,5vw,62px)/1.12 Georgia;letter-spacing:-.045em;margin:32px 0}
+h2{font-size:18px;margin-bottom:15px}h2 span{color:var(--soft);margin-right:12px;font:13px monospace}
+.layout{display:grid;grid-template-columns:1.22fr 1fr;gap:22px;align-items:start}
+section,aside{background:var(--card);border-radius:14px;padding:clamp(17px,3vw,30px);margin-bottom:16px;min-width:0}
+form,.layout>div,label{min-width:0}
+label,small{display:block;font-size:13px;color:var(--soft)}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);padding:11px;border-radius:7px;border:1px solid var(--line);min-width:0}
+input,select{display:block;font-size:16px;width:100%;margin-top:5px}
+button{font-size:14px;font-weight:600;cursor:pointer}button:hover{border-color:currentColor}button:disabled{opacity:.45;cursor:default}
+.pair,.item{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:12px}
+.item{grid-template-columns:minmax(0,1fr) 30% 38px;align-items:end;gap:8px}
+.item button{height:44px;padding:0;font-size:21px}
+details{margin-top:14px}summary{cursor:pointer;font-size:14px;font-weight:600}details label{margin-top:12px}
+aside{background:#123c34;color:white;position:sticky;top:12px;font-variant-numeric:tabular-nums}
+aside small{color:#c5d8d2}aside .tag,output{color:#ddf99a}output{display:block;font:normal clamp(28px,3.5vw,46px) Georgia;margin:8px 0 20px;overflow-wrap:anywhere}
+.row{font-size:14px;margin:11px 0;overflow-wrap:anywhere}.row b{margin-left:auto}
+hr{border:0;border-top:1px solid #ffffff40;margin:22px 0}
+aside button{width:100%;background:#ddf99a;color:#133b34;border:0;margin-top:15px;padding:14px}
+aside button+button{background:transparent;color:white;border:1px solid #ffffff66;margin-top:9px}
+#bar{display:flex;height:7px;border-radius:6px;overflow:hidden;margin:15px 0}
+#notice,#error{margin-top:10px;font-size:14px;color:#ffe19a}
+#history{margin-bottom:8px}#sheet,[hidden]{display:none!important}
+@media(max-width:780px){.layout{display:flex;flex-direction:column}.layout>*,aside{width:100%;position:static}.layout{gap:0}main{margin-top:14px}h1{margin:22px 0}}
+@media(max-width:480px){.pair{grid-template-columns:1fr}}
+@page{size:A4;margin:18mm}
+@media print{
+body,body.dark{background:white;color:#173b34;color-scheme:light}
+main{display:none}#sheet{display:block!important;overflow-wrap:anywhere;font:11pt/1.5 system-ui}
+#sheet h1{font-size:34pt;margin:20px 0 10px}#sheet h2{margin:22px 0 5px;break-after:avoid}
+#sheet .row{border-bottom:1px solid #ccd4cf;padding:6px 0;margin:0;break-inside:avoid}
+#sheet .sum{font-size:16pt;border-top:2px solid}
+#sheet p{white-space:pre-wrap}#sheet header{border-bottom:2px solid}
+}
 </style>
 <main>
-<header>STUDIO / FEES <button type="reset" form="estimate">Reset</button></header>
+<header><strong>Studio / Fees</strong><nav><button id="theme">Dark mode</button><button id="fresh">New estimate</button></nav></header>
 <h1>Architecture fee calculator</h1>
-<form id="estimate">
-<section>
-<label>Project name (optional)<input id="project" placeholder="e.g. Courtyard house" maxlength="60"></label>
-<label>Fee basis<select id="basis"><option>Rate per sq ft</option><option>Fixed fee</option><option>Percentage of construction cost</option></select></label>
-<label id="quantity"><span>Built-up area (sq ft)</span><input id="area" type="number" inputmode="decimal" min="0.01" step=".01" required value="2000"></label>
-<label><span id="unit">Rate (₹ per sq ft)</span><input id="rate" type="number" inputmode="decimal" required min=".01" step=".01" value="100"></label>
-<label>GST (%)<input id="tax" type="number" inputmode="decimal" required min="0" max="100" step=".01" value="0"></label>
-<small>Sample inputs only. Enter the applicable GST rate or leave at zero to exclude tax.</small>
-<hr><h2>Payment split (%)</h2>
-<label class="line">Design approval<input type="number" value="50"></label>
-<label class="line">3D &amp; services design<input type="number" value="45"></label>
-<label class="line">Final drawings<input type="number" value="5"></label>
-<small id="error" role="alert"></small>
-</section>
-<aside>
-<div aria-live="polite" id="summary">
-<small>Total including GST</small><output id="total"></output>
-<div class="line">Consultancy fee <b></b></div>
-<div class="line">GST <b></b></div>
-<hr><h2>Payment schedule</h2><small>Each instalment includes its share of GST.</small>
-<div id="bar"><i></i><i></i><i></i></div>
-<div class="line">Design approval <b></b></div>
-<div class="line">3D &amp; services design <b></b></div>
-<div class="line">Final drawings <b></b></div>
-<hr></div>
-<button type="button" id="print">Print / Save PDF</button>
-</aside>
+<div class="layout">
+<form id="editor" autocomplete="off">
+<section><h2><span>01</span>Project</h2>
+<div class="pair"><label>Project name<input id="project" placeholder="Courtyard house"></label><label>Client<input id="client" placeholder="Optional"></label></div>
+<details><summary>Studio branding &amp; proposal details</summary>
+<label>Studio name<input id="studio"></label><label>Contact details<input id="contact"></label><label>Scope or terms<input id="notes"></label></details></section>
+<section><h2><span>02</span>Consultancy fee</h2>
+<div class="pair">
+<label>Fee basis<select id="basis"><option value="area">Rate per sq ft</option><option value="fixed">Fixed fee</option><option value="cost">Percentage of cost</option></select></label>
+<label><span id="unit">Rate per sq ft (₹)</span><input id="rate" value="100" type="number" required min=".01" step=".01"></label></div>
+<div id="floors"><div id="areas"></div><button type="button" id="addArea">+ Add floor or area</button></div>
+<label id="costBox" hidden>Construction cost (₹)<input id="cost" type="number" min=".01" step=".01" required></label>
+<div class="pair" style="margin-top:18px"><label>Adjustment<select id="adjust"><option value="none">None</option><option value="discount">Discount (%)</option><option value="agreed">Negotiated fee (₹)</option></select></label>
+<label>GST (%)<input type="number" id="tax" required min="0" max="100" value="0" step=".01"></label></div>
+<label id="changeBox" hidden><span id="changeLabel"></span><input id="change" type="number" required min="0" step=".01"></label>
+<small>Enter the applicable GST rate. Tax applies to the adjusted fee.</small></section>
+<section><h2><span>03</span>Payment schedule</h2><div id="stages"></div>
+<button type="button" id="addStage">+ Add milestone</button></section>
 </form>
-</main>
+<div><aside>
+<div id="result" aria-live="polite"><div class="tag">Total including GST</div><output id="total"></output>
+<div id="fees"></div><hr><div class="tag">Payment schedule</div><div id="bar"></div><div id="payments"></div></div>
+<div id="error" role="alert"></div>
+<button id="pdf">Print proposal / Save PDF</button><button id="save">Save a copy</button>
+<div role="status" id="notice"></div></aside>
+<section><h2>Saved estimates</h2><label>Open a previous estimate<select id="history"></select></label>
+<small>Saved in this browser only. Anyone using this browser profile can view them. Clearing site data removes them.</small></section>
+</div></div></main>
+<article id="sheet"></article>
 <script>
 'use strict';
-const el=id=>document.getElementById(id);
-const split=[...document.querySelectorAll('label.line input')];
-split.forEach(x=>Object.assign(x,{min:0,max:100,step:0.01,required:true,inputMode:'decimal'}));
-const money=p=>'₹'+(p/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
-const mode=()=>el('basis').selectedIndex;
-function switchBasis(){
- const n=mode();
- el('quantity').hidden=el('area').disabled=n===1;
- el('quantity').firstElementChild.textContent=n===2?'Construction cost (₹)':'Built-up area (sq ft)';
- el('unit').textContent=['Rate (₹ per sq ft)','Fixed fee before GST (₹)','Consultancy fee (%)'][n];
- el('rate').max=n===2?'100':'';
+const $=id=>document.getElementById(id);
+const value=id=>$(id).value.trim();
+const make=(tag,text='')=>{const e=document.createElement(tag);e.textContent=text;return e};
+const money=n=>'₹'+(n/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fields=['project','client','studio','contact','notes','basis','rate','cost','adjust','change','tax'];
+const storageKey='studio-fees-v2';
+function addRow(id,name='',amount=''){
+ const host=$(id),area=id==='areas',row=make('div');
+ row.className='item';
+ for(const [title,data,num] of [[area?'Floor or area':'Milestone',name,false],[area?'Sq ft':'Share (%)',amount,true]]){
+  const label=make('label',title),input=make('input');
+  input.required=true;
+  if(num)Object.assign(input,{type:'number',min:'.01',max:area?'100000000':'100',step:'.01',inputMode:'decimal'});
+  input.value=data;label.append(input);row.append(label);
+ }
+ const remove=make('button','×');remove.type='button';remove.setAttribute('aria-label',area?'Remove area':'Remove milestone');
+ remove.onclick=()=>{row.remove();update()};
+ row.append(remove);host.append(row);
+}
+function read(){
+ const d=Object.fromEntries(fields.map(id=>[id,value(id)]));
+ for(const id of ['areas','stages'])d[id]=Array.from($(id).children,r=>Array.from(r.querySelectorAll('input'),i=>i.value.trim()));
+ return d;
+}
+// Use hundredths for money, areas and percentages. Round half up at each subtotal.
+function calculate(d){
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+ function units(x,limit=1000000000){
+  const n=Math.round(Number(x)*100);
+  check(String(x).trim()!==''&&Number(x)>=0&&n<=limit*100&&Number.isSafeInteger(n)&&Math.abs(Number(x)*100-n)<.00002,'Enter valid amounts with up to two decimal places.');
+  return n;
+ }
+ const product=(a,b,scale)=>Number((BigInt(a)*BigInt(b)+BigInt(scale/2))/BigInt(scale));
+ const rate=units(d.rate,d.basis==='cost'?100:1e9);
+ let area=0,base=rate;
+ if(d.basis==='area'){
+  for(const [name,x] of d.areas){const n=units(x);check(name&&n>0,'Enter a name and size for each area.');area+=n}
+  base=product(area,rate,100);
+ }else if(d.basis==='cost')base=product(units(d.cost),rate,10000);
+ check(base>0&&base<=1e11,'Enter a positive fee up to ₹1,00,00,00,000.');
+ let fee=base;
+ if(d.adjust==='agreed')fee=units(d.change);
+ if(d.adjust==='discount')fee-=product(base,units(d.change,100),10000);
+ check(fee>0,'The adjusted fee must be positive.');
+ const gst=product(fee,units(d.tax,100),10000),total=fee+gst;
+ let cumulative=0,previous=0;
+ const payments=d.stages.map(([name,x])=>{
+  const pct=units(x,100);check(name&&pct>0,'Give each milestone a name and positive share.');
+  cumulative+=pct;
+  const end=product(total,cumulative,10000),amount=end-previous;
+  previous=end;return [name+' · '+pct/100+'%',amount];
+ });
+ check(cumulative===10000,'Milestones total '+cumulative/100+'%. Adjust the shares to total 100%.');
+ return {area,base,fee,gst,total,payments};
+}
+function line(host,name,amount){
+ const row=make('div');row.className='row';row.append(make('span',name),make('b',amount));host.append(row);return row;
+}
+function render(d,r){
+ $('total').textContent=money(r.total);
+ const fees=$('fees'),payments=$('payments'),bar=$('bar'),sheet=$('sheet');
+ for(const h of [fees,payments,bar,sheet])h.replaceChildren();
+ const heading=make('header');heading.append(make('strong',d.studio||'Consultancy services'),make('span',new Date().toLocaleDateString('en-GB',{dateStyle:'medium'})));
+ sheet.append(heading,make('p',d.contact),make('h1','Fee proposal'),make('h2',d.project||'Architecture consultancy'));
+ if(d.client)sheet.append(make('p','Prepared for '+d.client));
+ if(d.notes)sheet.append(make('p',d.notes));
+ if(r.area){sheet.append(make('h2','Area breakdown'));for(const [name,n] of d.areas)line(sheet,name,n+' sq ft')}
+ sheet.append(make('h2','Professional fees'));
+ for(const host of [fees,sheet]){
+  if(r.area)line(host,'Total area',(r.area/100).toLocaleString('en-IN')+' sq ft');
+  if(d.basis==='cost')line(host,'Construction cost',money(Math.round(+d.cost*100)));
+  const basis=r.area?'Fee at '+money(Math.round(+d.rate*100))+'/sq ft':d.basis==='cost'?'Fee at '+d.rate+'%':'Fixed fee';
+  line(host,basis,money(r.base));
+  if(d.adjust==='discount')line(host,'Discount ('+d.change+'%)','−'+money(r.base-r.fee));
+  if(d.adjust!=='none')line(host,d.adjust==='agreed'?'Negotiated fee':'Net fee',money(r.fee));
+  line(host,'GST ('+d.tax+'%)',money(r.gst));
+ }
+ line(sheet,'Total including GST',money(r.total)).classList.add('sum');
+ sheet.append(make('h2','Payment schedule including GST'));
+ r.payments.forEach(([name,n],i)=>{
+  for(const host of [payments,sheet])line(host,name,money(n));
+  const block=make('i');block.style.width=d.stages[i][1]+'%';block.style.background=['#dcf99a','#86caba','#f5ae87','#adc4f7'][i%4];bar.append(block);
+ });
 }
 function update(){
- const percent=split.map(x=>Math.round(x.valueAsNumber*100));
- const k=mode(), a=el('area').valueAsNumber, r=el('rate').valueAsNumber;
- const fee=Math.round([a*r,r,a*r/100][k]*100+1e-7);
- const gst=Math.round(fee*el('tax').valueAsNumber/100+1e-7), total=fee+gst;
- const error=!el('estimate').checkValidity()?'Check the amounts and percentages. Use up to two decimal places.':
- percent.reduce((a,b)=>a+b)!==10000?'Payment percentages must add up to 100%.':
- !Number.isSafeInteger(total*10000)||fee<1?'Enter a fee between ₹0.01 and ₹9 billion.':'';
- el('error').textContent=error;
- el('summary').hidden=el('print').disabled=!!error;
- if(error)return;
- // Round cumulative amounts so the instalments always sum to the total.
- const first=Math.round(total*percent[0]/10000);
- const secondEnd=Math.round(total*(percent[0]+percent[1])/10000);
- el('total').textContent=money(total);
- document.querySelectorAll('b').forEach((x,j)=>x.textContent=money([fee,gst,first,secondEnd-first,total-secondEnd][j]));
- document.querySelectorAll('i').forEach((x,j)=>x.style.width=percent[j]/100+'%');
-}
-el('estimate').oninput=e=>{
- if(e.target===el('basis')){
-  el('area').value=el('rate').value='';
-  switchBasis();
+ $('notice').textContent='';
+ const basis=value('basis'),adjust=value('adjust');
+ $('unit').textContent={area:'Rate per sq ft (₹)',fixed:'Fixed fee (₹)',cost:'Fee (%)'}[basis];
+ $('rate').max=basis==='cost'?'100':'1000000000';
+ $('costBox').hidden=$('cost').disabled=basis!=='cost';
+ $('floors').hidden=basis!=='area';
+ $('changeBox').hidden=$('change').disabled=adjust==='none';
+ $('changeLabel').textContent=adjust==='discount'?'Discount (%)':'Negotiated fee before GST (₹)';
+ $('change').max=adjust==='discount'?'100':'1000000000';
+ for(const id of ['areas','stages']){
+  const host=$(id);
+  host.querySelectorAll('button').forEach(b=>b.disabled=host.children.length===1);
+  host.querySelectorAll('input').forEach(i=>i.disabled=id==='areas'&&basis!=='area');
  }
+ let error='';
+ try{
+  if(!$('editor').checkValidity())throw Error('Complete the fields and check that all amounts and percentages are in range.');
+  const d=read();render(d,calculate(d));
+ }catch(e){error=e.message;$('sheet').replaceChildren()}
+ $('error').textContent=error;
+ $('result').hidden=$('save').disabled=$('pdf').disabled=!!error;
+ return !error;
+}
+function load(d){
+ for(const id of fields)$(id).value=d[id];
+ for(const id of ['areas','stages']){$(id).replaceChildren();d[id].forEach(pair=>addRow(id,...pair))}
+ update();
+}
+let historyItems=[];
+function list(){
+ $('history').replaceChildren(new Option(historyItems.length?'Choose a saved copy':'No saved copies yet',''));
+ historyItems.forEach(({data,time},i)=>$('history').add(new Option((data.project||'Untitled')+' · '+time,String(i))));
+ $('history').disabled=!historyItems.length;
+}
+$('editor').onsubmit=e=>e.preventDefault();
+$('editor').oninput=e=>{
+ if(e.target.id==='basis')$('rate').value='';
+ if(e.target.id==='adjust')$('change').value='';
  update();
 };
-el('estimate').onreset=()=>setTimeout(()=>{switchBasis();update()},0);
-el('print').onclick=()=>window.print();
-switchBasis();update();
+$('addArea').onclick=()=>{addRow('areas');update()};
+$('addStage').onclick=()=>{addRow('stages');update()};
+$('theme').onclick=()=>{$('theme').textContent=document.body.classList.toggle('dark')?'Light mode':'Dark mode'};
+$('pdf').onclick=()=>{if(update())window.print()};
+$('save').onclick=()=>{
+ if(!update())return;
+ try{
+  const items=[{data:read(),time:new Date().toLocaleString('en-IN')},...JSON.parse(localStorage.getItem(storageKey)||'[]')];
+  localStorage.setItem(storageKey,JSON.stringify(items));historyItems=items;list();$('notice').textContent='Copy saved on this device.';
+ }catch{$('notice').textContent='Unable to save in this browser. Print a PDF to keep a copy.'}
+};
+$('history').onchange=()=>{
+ const i=value('history');$('history').value='';
+ if(i!==''&&confirm('Replace current inputs with this saved copy?'))load(historyItems[i].data);
+};
+addRow('areas','Ground floor','2000');
+addRow('stages','Design approval','50');addRow('stages','3D & services design','45');addRow('stages','Final drawings','5');
+const defaults=read();
+$('fresh').onclick=()=>{if(confirm('Clear current inputs and start from sample values?'))load(defaults)};
+update();
+try{historyItems=JSON.parse(localStorage.getItem(storageKey)||'[]');list()}catch{historyItems=[];list();$('notice').textContent='Saved estimates are unavailable in this browser.'}
 </script>
 </html>

@@ -29,6 +29,8 @@ into a clean, client-ready estimate.
   with studio branding, fee breakup, GST and payment schedule
 - Saved estimates in your browser, so you can reopen a previous estimate
   (saved locally in this browser only — clearing site data removes them)
+- **Copy summary for WhatsApp** — one tap copies a clean text estimate
+  to paste into WhatsApp or email
 - Dark mode
 
 ## Example
@@ -67,7 +69,7 @@ Then visit http://localhost:8000
 - [x] Export / print proposal as PDF with studio branding
 - [x] Fee as % of estimated project cost (in addition to rate per sq ft)
 - [ ] Stage-wise payment schedule templates (presets)
-- [ ] Copy estimate summary for WhatsApp / email
+- [x] Copy estimate summary for WhatsApp / email
 - [ ] Example estimates gallery (residential, commercial, interiors)
 - [ ] Mobile and accessibility improvements
 

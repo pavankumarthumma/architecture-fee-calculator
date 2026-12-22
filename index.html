@@ -72,7 +72,7 @@ main{display:none}#sheet{display:block!important;overflow-wrap:anywhere;font:11p
 <div id="result" aria-live="polite"><div class="tag">Total including GST</div><output id="total"></output>
 <div id="fees"></div><hr><div class="tag">Payment schedule</div><div id="bar"></div><div id="payments"></div></div>
 <div id="error" role="alert"></div>
-<button id="pdf">Print proposal / Save PDF</button><button id="save">Save a copy</button>
+<button id="pdf">Print proposal / Save PDF</button><button id="copy">Copy summary for WhatsApp</button><button id="save">Save a copy</button>
 <div role="status" id="notice"></div></aside>
 <section><h2>Saved estimates</h2><label>Open a previous estimate<select id="history"></select></label>
 <small>Saved in this browser only. Anyone using this browser profile can view them. Clearing site data removes them.</small></section>
@@ -185,7 +185,7 @@ function update(){
   const d=read();render(d,calculate(d));
  }catch(e){error=e.message;$('sheet').replaceChildren()}
  $('error').textContent=error;
- $('result').hidden=$('save').disabled=$('pdf').disabled=!!error;
+ $('result').hidden=$('save').disabled=$('pdf').disabled=$('copy').disabled=!!error;
  return !error;
 }
 function load(d){
@@ -209,6 +209,37 @@ $('addArea').onclick=()=>{addRow('areas');update()};
 $('addStage').onclick=()=>{addRow('stages');update()};
 $('theme').onclick=()=>{$('theme').textContent=document.body.classList.toggle('dark')?'Light mode':'Dark mode'};
 $('pdf').onclick=()=>{if(update())window.print()};
+function summary(d,r){
+ const lines=['*Fee proposal'+(d.project?' — '+d.project:'')+'*'];
+ if(d.studio)lines.push(d.studio+(d.contact?' · '+d.contact:''));
+ if(d.client)lines.push('Prepared for '+d.client);
+ lines.push('');
+ if(r.area)lines.push('Total area: '+(r.area/100).toLocaleString('en-IN')+' sq ft');
+ if(d.basis==='cost')lines.push('Construction cost: '+money(Math.round(+d.cost*100)));
+ const basis=r.area?'Fee at '+money(Math.round(+d.rate*100))+'/sq ft':d.basis==='cost'?'Fee at '+d.rate+'%':'Fixed fee';
+ lines.push(basis+': '+money(r.base));
+ if(d.adjust==='discount')lines.push('Discount ('+d.change+'%): −'+money(r.base-r.fee));
+ if(d.adjust!=='none')lines.push((d.adjust==='agreed'?'Negotiated fee':'Net fee')+': '+money(r.fee));
+ lines.push('GST ('+d.tax+'%): '+money(r.gst));
+ lines.push('*Total including GST: '+money(r.total)+'*');
+ lines.push('','*Payment schedule*');
+ for(const [name,n] of r.payments)lines.push('• '+name+': '+money(n));
+ if(d.notes)lines.push('',d.notes);
+ return lines.join('\n');
+}
+$('copy').onclick=async()=>{
+ if(!update())return;
+ const text=summary(read(),calculate(read()));
+ try{
+  await navigator.clipboard.writeText(text);
+  $('notice').textContent='Summary copied. Paste it into WhatsApp or email.';
+ }catch{
+  const box=make('textarea');box.value=text;box.style.position='fixed';box.style.opacity='0';
+  document.body.append(box);box.select();
+  const ok=document.execCommand&&document.execCommand('copy');box.remove();
+  $('notice').textContent=ok?'Summary copied. Paste it into WhatsApp or email.':'Unable to copy in this browser. Print a PDF to share instead.';
+ }
+};
 $('save').onclick=()=>{
  if(!update())return;
  try{
